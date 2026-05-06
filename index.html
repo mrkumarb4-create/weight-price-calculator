@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
+  <title>WEIGHT ⇄ PRICE · CALCULATOR</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1D1F27;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+    }
+
+    .calculator {
+      max-width: 520px;
+      width: 100%;
+      background: #2B2D36;
+      border-radius: 2.8rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.3);
+      padding: 2.2rem 1.9rem 2.4rem;
+      border: 1px solid #3A3C45;
+      transition: all 0.2s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.6rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      font-weight: 650;
+      letter-spacing: 0.6px;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .pink-accent {
+      color: #FF2D75;
+      font-weight: 700;
+    }
+
+    .circle-icon {
+      width: 30px;
+      height: 30px;
+      background: #FF2D75;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(255, 45, 117, 0.45);
+    }
+
+    .change-btn {
+      background: #3A3C46;
+      border: none;
+      padding: 0.5rem 1.3rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #E0E0E0;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid #4B4E5A;
+      background: #353843;
+    }
+
+    .change-btn:hover {
+      background: #404351;
+      border-color: #5C5F6C;
+      color: #FFFFFF;
+    }
+
+    .mode-badge {
+      background: #353843;
+      border-radius: 2.5rem;
+      padding: 0.85rem 1.3rem;
+      margin: 1.3rem 0 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 650;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      border: 1px solid #4A4D58;
+    }
+
+    .mode-badge span {
+      background: #1D1F27;
+      padding: 0.35rem 1.2rem;
+      border-radius: 2rem;
+      color: #FF2D75;
+      font-weight: 700;
+      border: 1px solid #4A4D58;
+      margin-left: 0.4rem;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #353843;
+      border: 1px solid #4B4E5A;
+      padding: 0.65rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #B8B8B8;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: #FF2D75;
+      border-color: #FF2D75;
+      color: #FFFFFF;
+      box-shadow: 0 7px 18px rgba(255, 45, 117, 0.4);
+      font-weight: 700;
+    }
+
+    .chip:hover:not(.active) {
+      background: #404351;
+      border-color: #6A6D7A;
+      color: #D0D0D0;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #B8B8B8;
+    }
+
+    .input-field {
+      width: 100%;
+      background: #1D1F27;
+      border: 1px solid #4B4E5A;
+      border-radius: 1.4rem;
+      padding: 0.95rem 1.3rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      outline: none;
+      transition: 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .input-field:focus {
+      border-color: #FF2D75;
+      box-shadow: 0 0 0 3px rgba(255, 45, 117, 0.2);
+      background: #21232C;
+    }
+
+    .input-field::placeholder {
+      color: #6A6E7A;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .calculate-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #FF00B8, #FF4D4D, #FF7B00);
+      border: none;
+      padding: 1rem;
+      border-radius: 2.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.6rem;
+      border: none;
+      box-shadow: 0 10px 25px rgba(255, 45, 117, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .calculate-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px rgba(255, 45, 117, 0.5);
+    }
+
+    .calculate-btn:active {
+      transform: scale(0.97);
+      filter: brightness(0.95);
+    }
+
+    .result-panel {
+      margin-top: 1.8rem;
+      background: #353843;
+      border-radius: 1.6rem;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #4A4D58;
+    }
+
+    .result-label {
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #B8B8B8;
+      font-size: 0.85rem;
+    }
+
+    .result-number {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #FFFFFF;
+      background: #1D1F27;
+      padding: 0.25rem 1.4rem;
+      border-radius: 2.5rem;
+      color: #FF2D75;
+      border: 1px solid #4A4D58;
+      white-space: nowrap;
+    }
+
+    /* Premium designer credit */
+    .designer-credit {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #FF2D75, #FF4D4D, #FF7B00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 6px rgba(255, 45, 117, 0.5));
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      padding: 0.3rem 0;
+      border-top: 1px solid #3F414D;
+      padding-top: 1rem;
+    }
+
+    .designer-credit::after {
+      content: "✦";
+      margin-left: 0.5rem;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #FF2D75, #FF7B00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .designer-credit::before {
+      content: "✦";
+      margin-right: 0.5rem;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #FF2D75, #FF7B00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @media (max-width: 430px) {
+      .calculator {
+        padding: 1.7rem;
+      }
+      .chip {
+        padding: 0.6rem 1rem;
+        font-size: 0.75rem;
+      }
+      .designer-credit {
+        font-size: 0.8rem;
+        letter-spacing: 1.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>WEIGHT <span class="pink-accent">⇄</span> PRICE</h1>
+        <div class="circle-icon">⚡</div>
+      </div>
+      <button class="change-btn" id="changeModeButton">
+        <span>⇆</span> CHANGE
+      </button>
+    </div>
+
+    <div class="mode-badge">
+      MODE <span id="modeText">WEIGHT TO PRICE</span>
+    </div>
+
+    <div class="chips-row">
+      <div class="chip active" id="chipWeightToPrice">
+        ⚖️ WEIGHT TO PRICE
+      </div>
+      <div class="chip" id="chipPriceToWeight">
+        💰 PRICE TO WEIGHT
+      </div>
+    </div>
+
+    <div id="inputContainer"></div>
+
+    <button class="calculate-btn" id="calculateButton">
+      <span>📐</span> CALCULATE <span id="calcButtonLabel">PRICE</span>
+    </button>
+
+    <div class="result-panel" id="resultBox">
+      <span class="result-label" id="resultTitle">PRICE</span>
+      <span class="result-number" id="resultValue">—</span>
+    </div>
+
+    <!-- Premium Designer Credit -->
+    <div class="designer-credit">DESIGN BY SHUBHAM</div>
+  </div>
+
+  <script>
+    (function() {
+      let currentMode = 'weightToPrice'; 
+
+      const modeTextEl = document.getElementById('modeText');
+      const chipWeightToPrice = document.getElementById('chipWeightToPrice');
+      const chipPriceToWeight = document.getElementById('chipPriceToWeight');
+      const inputContainer = document.getElementById('inputContainer');
+      const calculateBtn = document.getElementById('calculateButton');
+      const calcButtonLabel = document.getElementById('calcButtonLabel');
+      const resultValueEl = document.getElementById('resultValue');
+      const resultTitleEl = document.getElementById('resultTitle');
+      const changeModeButton = document.getElementById('changeModeButton');
+
+      function updateModeUI() {
+        if (currentMode === 'weightToPrice') {
+          modeTextEl.textContent = 'WEIGHT TO PRICE';
+        } else {
+          modeTextEl.textContent = 'PRICE TO WEIGHT';
+        }
+
+        if (currentMode === 'weightToPrice') {
+          chipWeightToPrice.classList.add('active');
+          chipPriceToWeight.classList.remove('active');
+        } else {
+          chipPriceToWeight.classList.add('active');
+          chipWeightToPrice.classList.remove('active');
+        }
+
+        renderInputFields();
+
+        if (currentMode === 'weightToPrice') {
+          calcButtonLabel.textContent = 'PRICE';
+          resultTitleEl.textContent = 'PRICE';
+        } else {
+          calcButtonLabel.textContent = 'WEIGHT';
+          resultTitleEl.textContent = 'WEIGHT';
+        }
+
+        resultValueEl.textContent = '—';
+      }
+
+      function renderInputFields() {
+        if (currentMode === 'weightToPrice') {
+          inputContainer.innerHTML = `
+            <div class="input-group">
+              <div class="label-row">
+                <span>💵 PRICE PER KG</span>
+                <span style="color:#FF2D75; font-weight:700;">▼</span>
+              </div>
+              <input type="number" id="pricePerKgInput" class="input-field" placeholder="ENTER PRICE PER KG" step="any" min="0" value="">
+            </div>
+            <div class="input-group">
+              <div class="label-row">
+                <span>⚖️ WEIGHT IN G</span>
+                <span style="color:#FF2D75; font-weight:700;">▼</span>
+              </div>
+              <input type="number" id="weightInput" class="input-field" placeholder="ENTER WEIGHT IN G" step="any" min="0" value="">
+            </div>
+          `;
+        } else {
+          inputContainer.innerHTML = `
+            <div class="input-group">
+              <div class="label-row">
+                <span>💵 PRICE PER KG</span>
+                <span style="color:#FF2D75; font-weight:700;">▼</span>
+              </div>
+              <input type="number" id="pricePerKgInput" class="input-field" placeholder="ENTER PRICE PER KG" step="any" min="0" value="">
+            </div>
+            <div class="input-group">
+              <div class="label-row">
+                <span>💰 PRICE (TO CALCULATE WEIGHT)</span>
+                <span style="color:#FF2D75; font-weight:700;">▼</span>
+              </div>
+              <input type="number" id="priceInput" class="input-field" placeholder="ENTER PRICE TO CALCULATE WEIGHT IN G" step="any" min="0" value="">
+            </div>
+          `;
+        }
+      }
+
+      function setMode(mode) {
+        if (mode === currentMode) return;
+        currentMode = mode;
+        updateModeUI();
+      }
+
+      function toggleMode() {
+        if (currentMode === 'weightToPrice') {
+          setMode('priceToWeight');
+        } else {
+          setMode('weightToPrice');
+        }
+      }
+
+      function performCalculation() {
+        const pricePerKgInput = document.getElementById('pricePerKgInput');
+        if (!pricePerKgInput) {
+          resultValueEl.textContent = '—';
+          return;
+        }
+
+        const pricePerKgStr = pricePerKgInput.value.trim();
+        if (pricePerKgStr === '') {
+          resultValueEl.textContent = '—';
+          return;
+        }
+        const pricePerKg = parseFloat(pricePerKgStr);
+        if (isNaN(pricePerKg) || pricePerKg <= 0) {
+          resultValueEl.textContent = 'INVALID';
+          return;
+        }
+
+        if (currentMode === 'weightToPrice') {
+          const weightInput = document.getElementById('weightInput');
+          if (!weightInput) {
+            resultValueEl.textContent = '—';
+            return;
+          }
+          const weightStr = weightInput.value.trim();
+          if (weightStr === '') {
+            resultValueEl.textContent = '—';
+            return;
+          }
+          const weightG = parseFloat(weightStr);
+          if (isNaN(weightG) || weightG < 0) {
+            resultValueEl.textContent = 'INVALID';
+            return;
+          }
+          const price = (pricePerKg * weightG) / 1000;
+          resultValueEl.textContent = '₹ ' + price.toFixed(2);
+        } else {
+          const priceInput = document.getElementById('priceInput');
+          if (!priceInput) {
+            resultValueEl.textContent = '—';
+            return;
+          }
+          const priceStr = priceInput.value.trim();
+          if (priceStr === '') {
+            resultValueEl.textContent = '—';
+            return;
+          }
+          const priceValue = parseFloat(priceStr);
+          if (isNaN(priceValue) || priceValue < 0) {
+            resultValueEl.textContent = 'INVALID';
+            return;
+          }
+          if (pricePerKg === 0) {
+            resultValueEl.textContent = 'PRICE/KG 0';
+            return;
+          }
+          const weightGrams = (priceValue / pricePerKg) * 1000;
+          resultValueEl.textContent = weightGrams.toFixed(2) + ' G';
+        }
+      }
+
+      inputContainer.addEventListener('input', function(e) {
+        if (e.target && (e.target.id === 'pricePerKgInput' || e.target.id === 'weightInput' || e.target.id === 'priceInput')) {
+          resultValueEl.textContent = '—';
+        }
+      });
+
+      calculateBtn.addEventListener('click', performCalculation);
+
+      chipWeightToPrice.addEventListener('click', function() {
+        if (currentMode !== 'weightToPrice') {
+          setMode('weightToPrice');
+        }
+      });
+
+      chipPriceToWeight.addEventListener('click', function() {
+        if (currentMode !== 'priceToWeight') {
+          setMode('priceToWeight');
+        }
+      });
+
+      changeModeButton.addEventListener('click', toggleMode);
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) {
+          e.preventDefault();
+          performCalculation();
+        }
+      });
+
+      updateModeUI();
+      resultValueEl.textContent = '—';
+    })();
+  </script>
+</body>
+</html>
